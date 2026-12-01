@@ -1,13 +1,14 @@
 {
-  "fetched": "2026-11-30",
+  "fetched": "2026-12-01",
   "repos": [
     {
       "name": "ollama/ollama",
       "description": "在本地运行和管理大语言模型。",
+      "descriptionEn": "Run and manage large language models locally.",
       "language": "Go",
-      "stars": 188553,
+      "stars": 188659,
       "license": "MIT",
-      "pushed": "2026-11-29T18:03:39Z",
+      "pushed": "2026-12-01T03:28:23Z",
       "topics": [
         "deepseek",
         "gemma",
@@ -28,10 +29,11 @@
     {
       "name": "astral-sh/uv",
       "description": "用 Rust 编写的 Python 包与项目管理工具。",
+      "descriptionEn": "A Python package and project manager written in Rust.",
       "language": "Rust",
-      "stars": 92751,
+      "stars": 92785,
       "license": "Apache-2.0",
-      "pushed": "2026-11-30T01:42:14Z",
+      "pushed": "2026-12-01T02:28:28Z",
       "topics": [
         "packaging",
         "python",
@@ -42,10 +44,11 @@
     {
       "name": "supabase/supabase",
       "description": "基于 PostgreSQL 的开源后端平台。",
+      "descriptionEn": "An open-source backend platform powered by PostgreSQL.",
       "language": "TypeScript",
-      "stars": 115630,
+      "stars": 115684,
       "license": "Apache-2.0",
-      "pushed": "2026-11-30T02:56:10Z",
+      "pushed": "2026-12-01T03:28:06Z",
       "topics": [
         "ai",
         "alternative",
@@ -71,15 +74,52 @@
     {
       "name": "zed-industries/zed",
       "description": "支持多人协作的高性能代码编辑器。",
+      "descriptionEn": "A high-performance code editor with real-time collaboration.",
       "language": "Rust",
-      "stars": 96010,
+      "stars": 96079,
       "license": "NOASSERTION",
-      "pushed": "2026-11-30T02:50:47Z",
+      "pushed": "2026-12-01T02:52:16Z",
       "topics": [
         "gpui",
         "rust-lang",
         "text-editor",
         "zed"
+      ]
+    },
+    {
+      "name": "duckdb/duckdb",
+      "description": "在进程内用 SQL 分析本地文件。",
+      "descriptionEn": "Analyze local files with SQL in-process.",
+      "language": "C++",
+      "stars": 43530,
+      "license": "MIT",
+      "pushed": "2026-12-01T00:52:50Z",
+      "topics": [
+        "analytics",
+        "database",
+        "embedded-database",
+        "olap",
+        "sql"
+      ]
+    },
+    {
+      "name": "sharkdp/fd",
+      "description": "按文件名、路径或扩展名查找本地文件。",
+      "descriptionEn": "Find local files by name, path, or extension.",
+      "language": "Rust",
+      "stars": 45305,
+      "license": "Apache-2.0",
+      "pushed": "2026-11-30T17:42:36Z",
+      "topics": [
+        "cli",
+        "command-line",
+        "filesystem",
+        "hacktoberfest",
+        "regex",
+        "rust",
+        "search",
+        "terminal",
+        "tool"
       ]
     }
   ]

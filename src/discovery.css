@@ -1,0 +1,315 @@
+:root {
+  --brand-ink: #19243b;
+  --brand-blue: #394cce;
+  --brand-pale: #f0f2fd;
+}
+.site-header {
+  background: white;
+  border-color: #e6e8ef;
+}
+.header-bar {
+  max-width: 1480px;
+  margin-inline: auto;
+  min-height: 68px;
+  gap: 14px;
+}
+.brand {
+  gap: 7px;
+  color: var(--brand-ink);
+  font-weight: 720;
+  font-size: 1.18rem;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.header-divider {
+  font-size: 0;
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+}
+.workspace-name {
+  color: var(--muted);
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+.site-header nav {
+  padding: 0;
+  margin-left: clamp(4px, 2vw, 32px);
+  gap: 3px;
+}
+.site-header nav button {
+  min-height: 36px;
+  white-space: nowrap;
+  border-radius: 7px;
+  padding: 5px 10px;
+}
+.site-header nav button.active {
+  background: var(--brand-pale);
+  color: var(--brand-blue);
+}
+.site-header nav button.active svg {
+  color: inherit;
+}
+.site-header nav button.active::after {
+  display: none;
+}
+.focus-tool {
+  background: #f8f9fb;
+}
+.header-bar .focus-tool kbd {
+  margin-left: 10px;
+}
+.shell:has(.discovery-hero) {
+  padding-top: 0;
+}
+.discovery-hero {
+  isolation: isolate;
+  position: relative;
+  padding: 40px 0 14px;
+}
+.discovery-center {
+  position: relative;
+  max-width: 710px;
+  margin-inline: auto;
+  text-align: center;
+}
+.discovery-center h1 {
+  margin: 0;
+  color: var(--brand-ink);
+  font-size: clamp(1.95rem, 3.4vw, 3.05rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.19;
+  text-wrap: balance;
+}
+.discovery-summary {
+  margin: 11px auto 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.prompt-suggestions {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0 10px;
+}
+.prompt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid #d9dee8;
+  border-radius: 999px;
+  background: #fff;
+  color: #424f68;
+  font-size: 0.81rem;
+  font-weight: 540;
+  white-space: nowrap;
+}
+.prompt-chip svg {
+  color: #576392;
+}
+.prompt-chip:hover,
+.prompt-chip[aria-pressed='true'] {
+  border-color: #a3afe9;
+  background: var(--brand-pale);
+  color: var(--brand-blue);
+}
+.launch-composer {
+  background: #fff;
+  box-shadow:
+    0 6px 22px #26334a0c,
+    0 1px 3px #26334a0c;
+  border: 1px solid #bec6d9;
+  border-radius: 15px;
+  text-align: left;
+}
+.launch-composer:focus-within {
+  border-color: #7d8ddd;
+  box-shadow:
+    0 0 0 3px #536bdd15,
+    0 6px 20px #2336550c;
+}
+.launch-composer textarea,
+.launch-composer textarea:focus-visible {
+  display: block;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  width: 100%;
+  margin: 0;
+  min-height: 70px;
+  max-height: 200px;
+  border-radius: 14px 14px 0 0;
+  padding: 15px 18px 5px;
+  font-size: 1rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+@supports (field-sizing: content) {
+  .launch-composer textarea {
+    field-sizing: content;
+    resize: none;
+  }
+}
+.launch-composer textarea::placeholder {
+  color: #6a7486;
+}
+.launch-composer .composer-bar {
+  padding: 5px 11px 10px 18px;
+}
+.launch-composer .run {
+  min-height: 36px;
+  border-radius: 9px;
+  background: var(--brand-blue);
+  border-color: transparent;
+  padding-inline: 12px;
+}
+.launch-composer .run:not(:disabled):hover {
+  background: #2a3ba5;
+}
+.launch-composer .run:disabled {
+  background: #e9ecf7;
+  color: #5e6885;
+  border-color: transparent;
+}
+.discovery-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+.discovery-sample:hover {
+  color: var(--brand-blue);
+  text-decoration: underline;
+}
+.discovery-hero + .daily-picks {
+  margin-top: 14px;
+}
+@media (min-width: 1050px) {
+  .discovery-center {
+    max-width: min(710px, 62%);
+  }
+  .discovery-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0 -14px;
+    background: url('/art/discovery-desk.webp') center 38% / 100% auto no-repeat;
+  }
+}
+@media (max-width: 1050px) and (min-width: 901px) {
+  .header-bar .focus-tool span,
+  .header-bar .focus-tool kbd {
+    display: none;
+  }
+  .header-bar .focus-tool {
+    width: 34px;
+  }
+}
+@media (max-width: 900px) {
+  .header-bar {
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding: 5px 14px 7px;
+  }
+  .header-bar .header-actions {
+    margin-left: auto;
+    gap: 2px;
+  }
+  .header-bar .focus-tool span,
+  .header-bar .focus-tool kbd {
+    display: none;
+  }
+  .header-bar .focus-tool,
+  .header-bar .help {
+    width: 40px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+  }
+  .site-header nav {
+    order: 3;
+    flex-basis: 100%;
+    margin: 3px 0 0;
+    gap: 6px;
+  }
+  .site-header nav button {
+    min-height: 40px;
+  }
+  .discovery-hero {
+    padding: 28px 0 5px;
+  }
+  .discovery-center {
+    max-width: 620px;
+  }
+  .discovery-summary {
+    font-size: 0.89rem;
+  }
+  .prompt-suggestions {
+    margin: 14px 0 9px;
+    gap: 5px;
+  }
+  .prompt-chip {
+    min-height: 44px;
+    padding: 3px 10px;
+  }
+  .launch-composer .run,
+  .discovery-sample {
+    min-height: 44px;
+  }
+  .launch-composer textarea {
+    min-height: 82px;
+  }
+}
+@media (max-width: 480px) {
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .prompt-suggestions {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 5px 8px;
+  }
+  .prompt-chip {
+    min-height: 44px;
+    justify-content: center;
+  }
+  .discovery-center h1 {
+    font-size: 1.85rem;
+  }
+  .discovery-summary {
+    max-width: 32ch;
+  }
+}
+@media (max-width: 430px) {
+  .site-header nav {
+    min-width: 0;
+    gap: 2px;
+  }
+  .site-header nav button {
+    min-height: 44px;
+    padding-inline: 8px;
+    gap: 5px;
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 380px) {
+  .site-header nav button > svg {
+    display: none;
+  }
+}

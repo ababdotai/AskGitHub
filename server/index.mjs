@@ -1,3 +1,4 @@
+import { statusText } from '../shared/search-status.mjs'
 import http from 'node:http'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -13,6 +14,7 @@ const mime = {
   '.css': 'text/css',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.woff2': 'font/woff2',
 }
 let vite
@@ -72,7 +74,7 @@ const server = http.createServer(async (req, res) => {
       throw new Error()
     input.question = input.question.trim()
   } catch {
-    return res.writeHead(400).end('Invalid research question')
+    return res.writeHead(400).end('Invalid search query')
   }
   const controller = new AbortController()
   res.on('close', () => controller.abort())
@@ -88,7 +90,11 @@ const server = http.createServer(async (req, res) => {
     emit({ result: await research(input, emit, controller.signal) })
   } catch (error) {
     if (!controller.signal.aborted)
-      emit({ error: error.message || '研究未完成，请重试。' })
+      emit({
+        error: error.message || statusText('unavailable', input.locale),
+        statusKey: error.statusKey || 'unavailable',
+        code: error.code,
+      })
   }
   res.end()
 })

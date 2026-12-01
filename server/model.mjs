@@ -6,7 +6,20 @@ const object = (properties) => ({
   required: Object.keys(properties),
 })
 const formats = {
-  plan: object({ queries: stringArray }),
+  plan: object({
+    goal: string,
+    criteria: {
+      type: 'array',
+      maxItems: 4,
+      items: object({
+        label: string,
+        kind: { enum: ['must', 'inspect'] },
+        field: { enum: ['content', 'language', 'license'] },
+        value: string,
+      }),
+    },
+    queries: stringArray,
+  }),
   report: object({
     conclusion: object({ text: string, sources: stringArray }),
     items: {
@@ -16,6 +29,16 @@ const formats = {
         reason: string,
         evidenceId: string,
         caveat: string,
+        checks: {
+          type: 'array',
+          maxItems: 4,
+          items: object({
+            criterion: string,
+            state: { enum: ['met', 'miss', 'unknown'] },
+            evidenceId: string,
+            note: string,
+          }),
+        },
       }),
     },
   }),
@@ -78,13 +101,20 @@ export async function resolveModel(signal) {
         const res = await fetch(base + '/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
+          signal: AbortSignal.any([
+            signal,
+            AbortSignal.timeout(format === 'report' ? 180000 : 60000),
+          ]),
           body: JSON.stringify({
             model: name,
             stream: false,
             think: false,
             format: formats[format] || 'json',
-            options: { temperature: 0.2, num_ctx: 12288, num_predict: 1700 },
+            options: {
+              temperature: 0.2,
+              num_ctx: 12288,
+              num_predict: format === 'report' ? 4200 : 800,
+            },
             messages: [
               { role: 'system', content: instruction },
               { role: 'user', content: JSON.stringify(data) },

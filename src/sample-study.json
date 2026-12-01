@@ -1,0 +1,415 @@
+{
+  "id": "example-rust-finder",
+  "title": "我想在终端按文件名查找本地文件，项目必须用 Rust 实现。也比较一下安装方式。",
+  "at": "2026-12-01T03:22:46.590Z",
+  "rounds": [
+    {
+      "question": "我想在终端按文件名查找本地文件，项目必须用 Rust 实现。也比较一下安装方式。",
+      "context": [],
+      "scope": [],
+      "queries": [
+        "in:name fd archived:false is:public",
+        "in:name ripgrep archived:false is:public"
+      ],
+      "warnings": [],
+      "brief": {
+        "goal": "查找并比较基于 Rust 的终端文件查找工具及其安装方式",
+        "origin": "model",
+        "criteria": [
+          {
+            "label": "使用 Rust 语言实现",
+            "kind": "must",
+            "field": "language",
+            "value": "Rust",
+            "id": "C1"
+          },
+          {
+            "label": "支持按文件名查找本地文件",
+            "kind": "must",
+            "field": "content",
+            "value": "",
+            "id": "C2"
+          },
+          {
+            "label": "安装方式",
+            "kind": "inspect",
+            "field": "content",
+            "value": "",
+            "id": "C3"
+          }
+        ]
+      },
+      "discovery": {
+        "branches": [
+          {
+            "query": "in:name fd archived:false is:public",
+            "scoped": false,
+            "ok": true,
+            "count": 8
+          },
+          {
+            "query": "in:name ripgrep archived:false is:public",
+            "scoped": false,
+            "ok": true,
+            "count": 8
+          }
+        ],
+        "unique": 16,
+        "examined": [
+          "sharkdp/fd",
+          "BurntSushi/ripgrep",
+          "ftrvxmtrx/fd",
+          "phiresky/ripgrep-all",
+          "forkingdog/UITableView-FDTemplateLayoutCell"
+        ]
+      },
+      "conclusion": {
+        "text": "建议使用 sharkdp/fd，它专为按文件名查找设计，支持多种安装方式；ripgrep 和 ripgrep-all 侧重内容搜索，不满足核心需求。",
+        "sources": [
+          "sharkdp/fd"
+        ]
+      },
+      "model": "qwen3.8:27b-mlx",
+      "mode": "ai",
+      "at": "2026-12-01T03:22:46.590Z",
+      "repos": [
+        {
+          "name": "sharkdp/fd",
+          "description": "A simple, fast and user-friendly alternative to 'find'",
+          "stars": 45305,
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "pushed": "2026-11-30T17:42:36Z",
+          "topics": [
+            "cli",
+            "command-line",
+            "filesystem",
+            "hacktoberfest",
+            "regex",
+            "rust",
+            "search",
+            "terminal",
+            "tool"
+          ],
+          "excerpt": "`fd` is a program to find entries in your filesystem.\nIt is a simple, fast and user-friendly alternative to `find`.\nWhile it does not aim to support all of `find`'s powerful functionality, it provides sensible\n(opinionated) defaults for a majority of use cases.\nIntuitive syntax: `fd PATTERN` instead of `find -iname '*PATTERN*'`.\nAfter installing `find-file-i",
+          "insight": {
+            "reason": "完全匹配：Rust 实现，核心功能为按文件名查找本地文件，安装方式丰富。",
+            "quote": "{\"language\":\"Rust\",\"license\":\"Apache-2.0\",\"pushed_at\":\"2026-11-30T17:42:36Z\",\"stargazers_count\":45305}",
+            "source": "GitHub API",
+            "caveat": "无"
+          },
+          "checks": [
+            {
+              "criterion": "C1",
+              "state": "met",
+              "source": "GitHub API",
+              "quote": "language = Rust",
+              "note": "要求 Rust，仓库记录为 Rust。"
+            },
+            {
+              "criterion": "C2",
+              "state": "met",
+              "source": "README",
+              "quote": "`fd` is a program to find entries in your filesystem.",
+              "note": "README 明确说明是用于在文件系统中查找条目的程序，且 S6 展示了按模式（文件名）查找的语法。"
+            },
+            {
+              "criterion": "C3",
+              "state": "met",
+              "source": "README",
+              "quote": "apt install fd-find",
+              "note": "README 提供了 apt、cargo 等多种安装方式。"
+            }
+          ],
+          "verdict": "match"
+        }
+      ],
+      "screened": [
+        {
+          "name": "BurntSushi/ripgrep",
+          "description": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+          "stars": 70586,
+          "language": "Rust",
+          "license": "Unlicense",
+          "pushed": "2026-11-24T14:57:01Z",
+          "topics": [
+            "cli",
+            "command-line",
+            "command-line-tool",
+            "gitignore",
+            "grep",
+            "recursively-search",
+            "regex",
+            "ripgrep",
+            "rust",
+            "search"
+          ],
+          "excerpt": "ripgrep is a line-oriented search tool that recursively searches the current\ndirectory for a regex pattern. By default, ripgrep will respect gitignore rules\nand automatically skip hidden files/directories and binary files. (To disable\nall automatic filtering by default, use `rg -uuu`.) ripgrep has first class\nsupport on Windows, macOS and Linux, with binary ",
+          "insight": {
+            "reason": "排除：虽为 Rust 实现，但核心功能是递归搜索文件内容（正则匹配），而非按文件名查找。",
+            "quote": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+            "source": "Description",
+            "caveat": "无"
+          },
+          "checks": [
+            {
+              "criterion": "C1",
+              "state": "met",
+              "source": "GitHub API",
+              "quote": "language = Rust",
+              "note": "要求 Rust，仓库记录为 Rust。"
+            },
+            {
+              "criterion": "C2",
+              "state": "miss",
+              "source": "README",
+              "quote": "ripgrep is a line-oriented search tool that recursively searches the current",
+              "note": "README 描述为“line-oriented search tool”（面向行的搜索工具），用于搜索正则模式，而非文件名查找。"
+            },
+            {
+              "criterion": "C3",
+              "state": "met",
+              "source": "README",
+              "quote": "brew install ripgrep",
+              "note": "README 提供了 homebrew、cargo 等安装方式。"
+            }
+          ],
+          "verdict": "excluded"
+        },
+        {
+          "name": "ftrvxmtrx/fd",
+          "description": "Pass Go file descriptors and connections between different OS processes.",
+          "stars": 95,
+          "language": "Go",
+          "license": "MIT",
+          "pushed": "2015-09-25T14:54:34Z",
+          "topics": [],
+          "excerpt": "Package fd provides a simple API to pass file descriptors\nbetween different OS processes.\nIt can be useful if you want to inherit network connections\nfrom another process without closing them.\nExample scenario:\nRunning server receives a \"let's upgrade\" message\nServer opens a Unix domain socket for the \"upgrade\"\nServer starts a new copy of itself and passes U",
+          "insight": {
+            "reason": "排除：语言为 Go，且功能是传递文件描述符，与需求无关。",
+            "quote": "{\"language\":\"Go\",\"license\":\"MIT\",\"pushed_at\":\"2015-09-25T14:54:34Z\",\"stargazers_count\":95}",
+            "source": "GitHub API",
+            "caveat": "无"
+          },
+          "checks": [
+            {
+              "criterion": "C1",
+              "state": "miss",
+              "source": "GitHub API",
+              "quote": "language = Go",
+              "note": "要求 Rust，仓库记录为 Go。"
+            },
+            {
+              "criterion": "C2",
+              "state": "miss",
+              "source": "Description",
+              "quote": "Pass Go file descriptors and connections between different OS processes.",
+              "note": "Description 说明是传递文件描述符，非文件查找工具。"
+            },
+            {
+              "criterion": "C3",
+              "state": "unknown",
+              "source": null,
+              "quote": "",
+              "note": ""
+            }
+          ],
+          "verdict": "excluded"
+        },
+        {
+          "name": "phiresky/ripgrep-all",
+          "description": "rga: ripgrep, but also search in PDFs, E-Books, Office documents, zip, tar.gz, etc.",
+          "stars": 9958,
+          "language": "Rust",
+          "license": null,
+          "pushed": "2026-09-17T11:25:07Z",
+          "topics": [],
+          "excerpt": "rga is a line-oriented search tool that allows you to look for a regex in a multitude of file types. rga wraps the awesome [ripgrep] and enables it to search in pdf, docx, sqlite, jpg, movie subtitles (mkv, mp4), etc.\nFor more detail, see this introductory blogpost: https://phiresky.github.io/blog/2019/rga--ripgrep-for-zip-targz-docx-odt-epub-jpg/\nrga will r",
+          "insight": {
+            "reason": "排除：虽为 Rust 实现，但核心功能是搜索多种文件格式的内容，而非按文件名查找。",
+            "quote": "{\"language\":\"Rust\",\"license\":null,\"pushed_at\":\"2026-09-17T11:25:07Z\",\"stargazers_count\":9958}",
+            "source": "GitHub API",
+            "caveat": "无"
+          },
+          "checks": [
+            {
+              "criterion": "C1",
+              "state": "met",
+              "source": "GitHub API",
+              "quote": "language = Rust",
+              "note": "要求 Rust，仓库记录为 Rust。"
+            },
+            {
+              "criterion": "C2",
+              "state": "miss",
+              "source": "README",
+              "quote": "rga is a line-oriented search tool that allows you to look for a regex in a multitude of file types. rga wraps the awesome [ripgrep] and enables it to search in pdf, docx, sqlite, jpg, movie subtitles (mkv, mp4), etc.",
+              "note": "README 说明是用于在 PDF、Office 文档等中搜索正则表达式，属于内容搜索。"
+            },
+            {
+              "criterion": "C3",
+              "state": "met",
+              "source": "README",
+              "quote": "choco install ripgrep-all",
+              "note": "README 提供了 choco、scoop、homebrew 等安装方式。"
+            }
+          ],
+          "verdict": "excluded"
+        },
+        {
+          "name": "forkingdog/UITableView-FDTemplateLayoutCell",
+          "description": "Template auto layout cell for automatically UITableViewCell height calculating",
+          "stars": 9847,
+          "language": "Objective-C",
+          "license": "MIT",
+          "pushed": "2022-03-07T10:01:30Z",
+          "topics": [],
+          "excerpt": "Template auto layout cell for **automatically** UITableViewCell height calculating.\nIf you have a **self-satisfied** cell, then all you have to do is:\nimport \"UITableView+FDTemplateLayoutCell.h\"\n- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath\nreturn [tableView fd_heightForCellWithIdentifier:@\"reuse identifer\" co",
+          "insight": {
+            "reason": "排除：语言为 Objective-C，且是 iOS 库，与终端文件查找无关。",
+            "quote": "{\"language\":\"Objective-C\",\"license\":\"MIT\",\"pushed_at\":\"2022-03-07T10:01:30Z\",\"stargazers_count\":9847}",
+            "source": "GitHub API",
+            "caveat": "无"
+          },
+          "checks": [
+            {
+              "criterion": "C1",
+              "state": "miss",
+              "source": "GitHub API",
+              "quote": "language = Objective-C",
+              "note": "要求 Rust，仓库记录为 Objective-C。"
+            },
+            {
+              "criterion": "C2",
+              "state": "miss",
+              "source": "Description",
+              "quote": "Template auto layout cell for automatically UITableViewCell height calculating",
+              "note": "Description 说明是用于 UITableViewCell 高度计算的库。"
+            },
+            {
+              "criterion": "C3",
+              "state": "unknown",
+              "source": null,
+              "quote": "",
+              "note": ""
+            }
+          ],
+          "verdict": "excluded"
+        }
+      ],
+      "activity": [
+        {
+          "stage": "plan",
+          "label": "正在拆解目标与选型条件",
+          "at": "2026-12-01T03:21:54.650Z"
+        },
+        {
+          "stage": "search",
+          "label": "正在搜索 GitHub 公共仓库",
+          "queries": [
+            "in:name fd archived:false is:public",
+            "in:name ripgrep archived:false is:public"
+          ],
+          "scope": [],
+          "brief": {
+            "goal": "查找并比较基于 Rust 的终端文件查找工具及其安装方式",
+            "origin": "model",
+            "criteria": [
+              {
+                "label": "使用 Rust 语言实现",
+                "kind": "must",
+                "field": "language",
+                "value": "Rust",
+                "id": "C1"
+              },
+              {
+                "label": "支持按文件名查找本地文件",
+                "kind": "must",
+                "field": "content",
+                "value": "",
+                "id": "C2"
+              },
+              {
+                "label": "安装方式",
+                "kind": "inspect",
+                "field": "content",
+                "value": "",
+                "id": "C3"
+              }
+            ]
+          },
+          "at": "2026-12-01T03:22:01.984Z"
+        },
+        {
+          "stage": "read",
+          "label": "正在读取候选的 README",
+          "discovery": {
+            "branches": [
+              {
+                "query": "in:name fd archived:false is:public",
+                "scoped": false,
+                "ok": true,
+                "count": 8
+              },
+              {
+                "query": "in:name ripgrep archived:false is:public",
+                "scoped": false,
+                "ok": true,
+                "count": 8
+              }
+            ],
+            "unique": 16,
+            "examined": [
+              "sharkdp/fd",
+              "BurntSushi/ripgrep",
+              "ftrvxmtrx/fd",
+              "phiresky/ripgrep-all",
+              "forkingdog/UITableView-FDTemplateLayoutCell"
+            ]
+          },
+          "at": "2026-12-01T03:22:02.403Z"
+        },
+        {
+          "stage": "source",
+          "name": "BurntSushi/ripgrep",
+          "available": true,
+          "label": "已读取 BurntSushi/ripgrep",
+          "at": "2026-12-01T03:22:02.533Z"
+        },
+        {
+          "stage": "source",
+          "name": "sharkdp/fd",
+          "available": true,
+          "label": "已读取 sharkdp/fd",
+          "at": "2026-12-01T03:22:02.647Z"
+        },
+        {
+          "stage": "source",
+          "name": "forkingdog/UITableView-FDTemplateLayoutCell",
+          "available": true,
+          "label": "已读取 forkingdog/UITableView-FDTemplateLayoutCell",
+          "at": "2026-12-01T03:22:02.771Z"
+        },
+        {
+          "stage": "source",
+          "name": "ftrvxmtrx/fd",
+          "available": true,
+          "label": "已读取 ftrvxmtrx/fd",
+          "at": "2026-12-01T03:22:02.798Z"
+        },
+        {
+          "stage": "source",
+          "name": "phiresky/ripgrep-all",
+          "available": true,
+          "label": "已读取 phiresky/ripgrep-all",
+          "at": "2026-12-01T03:22:02.882Z"
+        },
+        {
+          "stage": "analyze",
+          "label": "正在对照原文核查匹配理由",
+          "at": "2026-12-01T03:22:02.882Z"
+        }
+      ]
+    }
+  ]
+}

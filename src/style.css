@@ -149,9 +149,6 @@ nav button,
 .sources button,
 .actions,
 .progress-title,
-.source-entry,
-.section-heading,
-.section-heading h2,
 .aside-section h2,
 .report-index h2,
 .assessment h2,
@@ -268,44 +265,14 @@ nav small {
 .shell:focus {
   outline: 0;
 }
-.home-layout,
 .notebook-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(235px, 26%);
   align-items: start;
   gap: 38px;
 }
-.main-column,
 .notebook-body {
   min-width: 0;
-}
-.intro {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-bottom: 19px;
-}
-.intro h1 {
-  font-size: clamp(1.58rem, 2.2vw, 1.95rem);
-  font-weight: 640;
-  letter-spacing: -0.045em;
-  line-height: 1.35;
-}
-.intro p {
-  font-size: 0.94rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
-.agent-avatar {
-  display: grid;
-  place-items: center;
-  width: 47px;
-  height: 47px;
-  flex: none;
-  background: var(--agent-bg);
-  border: 1px solid var(--agent-border);
-  border-radius: 12px;
-  color: var(--agent);
 }
 .composer {
   display: grid;
@@ -395,27 +362,13 @@ nav small {
   color: #697581;
   background: #f5f7f9;
 }
-.picks {
-  margin-top: 27px;
-}
-.section-heading {
-  margin-bottom: 12px;
-  justify-content: space-between;
-  gap: 12px;
-}
-.section-heading h2,
 .aside-section h2,
 .report-index h2,
 .assessment h2 {
   gap: 8px;
 }
-.section-heading h2 > svg,
 .aside-section h2 > svg,
 .report-index h2 > svg {
-  color: var(--muted);
-}
-.section-note {
-  font-size: 0.76rem;
   color: var(--muted);
 }
 .repo-list,
@@ -500,10 +453,6 @@ nav small {
 .is-saved {
   color: var(--agent);
 }
-.home-aside {
-  border-left: 1px solid var(--faint);
-  padding-left: 24px;
-}
 .aside-section {
   padding: 0 0 18px;
 }
@@ -516,13 +465,11 @@ nav small {
   font-size: 0.95rem;
   margin-bottom: 10px;
 }
-.examples,
 .recent {
   display: grid;
   list-style: none;
   padding: 0;
 }
-.example,
 .recent button {
   display: flex;
   align-items: flex-start;
@@ -532,36 +479,12 @@ nav small {
   width: 100%;
   border-radius: 6px;
 }
-.example > svg,
-.recent svg,
-.source-entry > svg {
+.recent svg {
   color: var(--muted);
   margin-top: 3px;
 }
-.example:hover,
 .recent button:hover {
   background: var(--subtle);
-}
-.example:hover strong {
-  color: var(--link);
-}
-.example strong,
-.source-entry strong {
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-.ex-desc,
-.source-entry p {
-  display: block;
-  font-size: 0.8rem;
-  line-height: 1.55;
-  color: var(--muted);
-  margin: 2px 0 0;
-}
-.source-entry {
-  align-items: flex-start;
-  gap: 9px;
-  padding: 7px 4px;
 }
 .recent button {
   align-items: center;
@@ -570,7 +493,6 @@ nav small {
   min-height: 40px;
 }
 .recent li,
-.home-aside,
 .aside-section {
   min-width: 0;
 }
@@ -1009,12 +931,8 @@ dialog::backdrop {
   .shell {
     width: calc(100% - 48px);
   }
-  .home-layout,
   .notebook-layout {
     gap: 22px;
-  }
-  .home-aside {
-    padding-left: 15px;
   }
 }
 @media (max-width: 700px) {
@@ -1058,48 +976,6 @@ dialog::backdrop {
     width: calc(100% - 32px);
     padding: 22px 0 max(32px, env(safe-area-inset-bottom));
   }
-  .home-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .main-column,
-  .home-aside {
-    display: contents;
-  }
-  .ask-panel {
-    order: 0;
-    width: 100%;
-  }
-  .starters {
-    order: 1;
-    width: 100%;
-  }
-  .picks {
-    order: 2;
-    width: 100%;
-    margin: 0;
-  }
-  .home-aside > .aside-section:not(.starters) {
-    order: 3;
-    width: 100%;
-  }
-  .intro {
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 13px;
-  }
-  .intro p {
-    font-size: 0.87rem;
-  }
-  .agent-avatar {
-    width: 39px;
-    height: 39px;
-    border-radius: 9px;
-  }
-  .intro h1 {
-    font-size: 1.45rem;
-  }
   .composer textarea {
     font-size: 1rem;
   }
@@ -1116,38 +992,6 @@ dialog::backdrop {
   }
   .aside-section {
     padding: 0;
-  }
-  .starters h2 {
-    margin-bottom: 6px;
-  }
-  .examples {
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    overflow: hidden;
-  }
-  .example {
-    min-height: 44px;
-    padding: 9px 12px;
-    align-items: center;
-  }
-  .example + .example {
-    border-top: 1px solid var(--faint);
-    border-radius: 0;
-  }
-  .example > svg {
-    margin: 0;
-  }
-  .example .ex-desc {
-    display: none;
-  }
-  .section-heading {
-    margin-bottom: 9px;
-  }
-  .section-heading h2 {
-    font-size: 1.04rem;
-  }
-  .section-note {
-    font-size: 0.74rem;
   }
   .repo-line {
     padding: 12px;
@@ -1212,5 +1056,44 @@ dialog::backdrop {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+.locale-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--subtle);
+  flex: none;
+}
+.locale-switch button {
+  min-width: 35px;
+  min-height: 27px;
+  padding: 2px 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 550;
+  border-radius: 4px;
+}
+.locale-switch button[aria-pressed='true'] {
+  background: var(--canvas);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.locale-switch button:hover {
+  background: var(--hover);
+}
+@media (max-width: 700px) {
+  .locale-switch button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 560px) {
+  .workspace-name,
+  .header-divider {
+    display: none;
   }
 }

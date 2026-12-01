@@ -1,3 +1,6 @@
+import { displayTitle } from './sample-search'
+import { displayStatus } from '../shared/search-status.mjs'
+import { useLocale } from './Locale'
 import React from 'react'
 import {
   Activity,
@@ -12,10 +15,10 @@ import {
   Search,
 } from 'lucide-react'
 
-const navigation = [
-  ['explore', '探索', Compass],
-  ['saved', '收藏', Bookmark],
-  ['history', '研究历史', History],
+const navigation = (t) => [
+  ['explore', t('探索', 'Explore'), Compass],
+  ['saved', t('收藏', 'Saved'), Bookmark],
+  ['history', t('检索历史', 'Search history'), History],
 ]
 
 export function Workspace({
@@ -26,6 +29,7 @@ export function Workspace({
   onFocus,
   children,
 }) {
+  const { t, locale, setLocale } = useLocale()
   const study = route.startsWith('study/')
   return (
     <div className="workspace">
@@ -37,7 +41,7 @@ export function Workspace({
           document.getElementById('content')?.focus()
         }}
       >
-        跳至主要内容
+        {t('跳至主要内容', 'Skip to main content')}
       </a>
       <header className="site-header">
         <div className="header-bar">
@@ -49,46 +53,78 @@ export function Workspace({
               navigate('explore')
             }}
           >
-            <img src="/mark.svg" alt="" width="32" height="32" />
-            AskGitHub
+            <img src="/brand/swift.png" alt="" width="40" height="40" />
+            <span>AskGitHub</span>
           </a>
           <span className="header-divider" aria-hidden="true">
             /
           </span>
-          <span className="workspace-name">研究工作区</span>
+          <span className="workspace-name">
+            {t('Agentic 检索', 'Agentic Search')}
+          </span>
+          <nav aria-label={t('主导航', 'Main navigation')}>
+            {navigation(t).map(([key, label, Icon]) => (
+              <button
+                key={key}
+                className={(study ? 'explore' : route) === key ? 'active' : ''}
+                aria-current={
+                  (study ? 'explore' : route) === key ? 'page' : undefined
+                }
+                onClick={() => navigate(key)}
+              >
+                <Icon size={16} />
+                {label}
+                {key === 'saved' && savedCount > 0 && (
+                  <small>{savedCount}</small>
+                )}
+              </button>
+            ))}
+          </nav>
           <div className="header-actions">
             {onFocus && (
               <button
                 className="focus-tool"
                 onClick={onFocus}
-                aria-label="定位研究输入框"
+                aria-label={t('定位检索输入框', 'Focus search input')}
               >
                 <Search size={15} />
-                <span>定位到问题输入框</span>
+                <span>{t('定位到问题输入框', 'Focus search input')}</span>
                 <kbd>/</kbd>
               </button>
             )}
-            <button className="help" onClick={onHelp} aria-label="使用指南">
+            <button
+              className="help"
+              onClick={onHelp}
+              aria-label={t('使用指南', 'How to use AskGitHub')}
+            >
               <CircleHelp size={17} />
             </button>
+            <div
+              className="locale-switch"
+              role="group"
+              aria-label={t('界面语言', 'Interface language')}
+            >
+              <button
+                type="button"
+                lang="zh-CN"
+                aria-label="中文"
+                aria-pressed={locale === 'zh'}
+                onClick={() => setLocale('zh')}
+              >
+                中文
+              </button>
+              <button
+                type="button"
+                lang="en"
+                aria-label="English"
+                aria-pressed={locale === 'en'}
+                onClick={() => setLocale('en')}
+              >
+                EN
+              </button>
+            </div>
           </div>
         </div>
-        <nav aria-label="主导航">
-          {navigation.map(([key, label, Icon]) => (
-            <button
-              key={key}
-              className={(study ? 'explore' : route) === key ? 'active' : ''}
-              aria-current={
-                (study ? 'explore' : route) === key ? 'page' : undefined
-              }
-              onClick={() => navigate(key)}
-            >
-              <Icon size={16} />
-              {label}
-              {key === 'saved' && savedCount > 0 && <small>{savedCount}</small>}
-            </button>
-          ))}
-        </nav>
       </header>
       <main
         id="content"
@@ -100,20 +136,22 @@ export function Workspace({
     </div>
   )
 }
-export function AgentActivity({ events, live = false }) {
+export function AgentActivity({ events }) {
+  const { t, locale, dateLocale } = useLocale()
   if (!events?.length) return null
   return (
-    <details className="agent-activity" open={live || undefined}>
+    <details className="agent-activity" open>
       <summary>
         <Activity size={15} />
-        Agent 活动 <span className="counter">{events.length}</span>
+        {t('Agent 活动', 'Agent activity')}{' '}
+        <span className="counter">{events.length}</span>
       </summary>
       <ol>
-        {events.map((event) => (
-          <li key={event.stage}>
+        {events.map((event, index) => (
+          <li key={index}>
             <span className="activity-node" aria-hidden="true" />
             <div>
-              <strong>{event.label}</strong>
+              <strong>{displayStatus(event, locale)}</strong>
               {(event.queries?.length > 0 || event.scope?.length > 0) && (
                 <div className="chips">
                   {(event.queries?.length ? event.queries : event.scope).map(
@@ -125,7 +163,7 @@ export function AgentActivity({ events, live = false }) {
               )}
             </div>
             <time>
-              {new Date(event.at).toLocaleTimeString('zh-CN', {
+              {new Date(event.at).toLocaleTimeString(dateLocale, {
                 hour: '2-digit',
                 minute: '2-digit',
                 second: '2-digit',
@@ -138,6 +176,7 @@ export function AgentActivity({ events, live = false }) {
   )
 }
 export function ReportIndex({ repos, onFollow }) {
+  const { t } = useLocale()
   function jump(name) {
     const card = document.getElementById('card-' + name)
     card?.focus({ preventScroll: true })
@@ -147,7 +186,7 @@ export function ReportIndex({ repos, onFollow }) {
     <aside className="report-index">
       <h2>
         <BookOpen size={16} />
-        本轮候选
+        {t('本轮候选', 'This shortlist')}
       </h2>
       <ol>
         {repos.map((r) => (
@@ -158,25 +197,26 @@ export function ReportIndex({ repos, onFollow }) {
       </ol>
       <button className="secondary" onClick={onFollow}>
         <Bot size={16} />
-        追问这些候选
+        {t('追问这些候选', 'Ask about these projects')}
       </button>
     </aside>
   )
 }
 export function ResearchHistory({ history, navigate }) {
+  const { t, locale } = useLocale()
   return (
     history.length > 0 && (
       <section className="aside-section">
         <h2>
           <History size={16} />
-          最近研究
+          {t('最近检索', 'Recent searches')}
         </h2>
         <ul className="recent">
           {history.slice(0, 3).map((s) => (
             <li key={s.id}>
               <button onClick={() => navigate('study/' + s.id)}>
                 <FileText size={15} />
-                <span>{s.title}</span>
+                <span>{displayTitle(s, locale)}</span>
                 <ChevronRight size={14} />
               </button>
             </li>
