@@ -1,0 +1,86 @@
+{
+  "fetched": "2026-11-30",
+  "repos": [
+    {
+      "name": "ollama/ollama",
+      "description": "在本地运行和管理大语言模型。",
+      "language": "Go",
+      "stars": 188553,
+      "license": "MIT",
+      "pushed": "2026-11-29T18:03:39Z",
+      "topics": [
+        "deepseek",
+        "gemma",
+        "glm",
+        "go",
+        "golang",
+        "gpt-oss",
+        "llama",
+        "llm",
+        "llms",
+        "minimax",
+        "mistral",
+        "muse",
+        "ollama",
+        "qwen"
+      ]
+    },
+    {
+      "name": "astral-sh/uv",
+      "description": "用 Rust 编写的 Python 包与项目管理工具。",
+      "language": "Rust",
+      "stars": 92751,
+      "license": "Apache-2.0",
+      "pushed": "2026-11-30T01:42:14Z",
+      "topics": [
+        "packaging",
+        "python",
+        "resolver",
+        "uv"
+      ]
+    },
+    {
+      "name": "supabase/supabase",
+      "description": "基于 PostgreSQL 的开源后端平台。",
+      "language": "TypeScript",
+      "stars": 115630,
+      "license": "Apache-2.0",
+      "pushed": "2026-11-30T02:56:10Z",
+      "topics": [
+        "ai",
+        "alternative",
+        "auth",
+        "database",
+        "deno",
+        "embeddings",
+        "example",
+        "firebase",
+        "nextjs",
+        "oauth2",
+        "pgvector",
+        "postgis",
+        "postgres",
+        "postgresql",
+        "postgrest",
+        "realtime",
+        "supabase",
+        "vectors",
+        "websockets"
+      ]
+    },
+    {
+      "name": "zed-industries/zed",
+      "description": "支持多人协作的高性能代码编辑器。",
+      "language": "Rust",
+      "stars": 96010,
+      "license": "NOASSERTION",
+      "pushed": "2026-11-30T02:50:47Z",
+      "topics": [
+        "gpui",
+        "rust-lang",
+        "text-editor",
+        "zed"
+      ]
+    }
+  ]
+}

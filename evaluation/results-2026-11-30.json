@@ -1,0 +1,782 @@
+{
+  "date": "2026-11-30",
+  "model": "qwen3.8:27b-mlx",
+  "cases": [
+    {
+      "id": "runtime",
+      "question": "想在个人电脑上离线跑 GGUF 格式的大模型。我要能自行执行推理的项目，不要只连接其他推理服务的聊天界面或客户端。",
+      "criteria": "项目能在本机加载 GGUF 并执行推理。独立产品内置推理后端也可。仅界面、SDK 客户端、集成示例不满足。",
+      "scope": [],
+      "queries": [
+        "gguf inference archived:false is:public",
+        "llama.cpp archived:false is:public"
+      ],
+      "pool": [
+        "abetlen/llama-cpp-python",
+        "ADT109119/llamacpp-distributed-inference",
+        "alvarobartt/hf-mem",
+        "ggml-org/llama.cpp",
+        "go-skynet/go-llama.cpp",
+        "handy-computer/transcribe.cpp",
+        "ikawrakow/ik_llama.cpp",
+        "Michael-A-Kuykendall/shimmy",
+        "mukel/llama3.java",
+        "mybigday/llama.rn",
+        "ngxson/smolvlm-realtime-webcam",
+        "opensetlabs/openset-llm",
+        "Oruk-AI/orukeet",
+        "sybil-solutions/local-studio",
+        "VinRobotics/vla.cpp",
+        "withcatai/node-llama-cpp"
+      ],
+      "baseline": [
+        "ggml-org/llama.cpp",
+        "Michael-A-Kuykendall/shimmy",
+        "handy-computer/transcribe.cpp",
+        "abetlen/llama-cpp-python",
+        "VinRobotics/vla.cpp"
+      ],
+      "shortlist": [
+        "ggml-org/llama.cpp",
+        "Michael-A-Kuykendall/shimmy",
+        "abetlen/llama-cpp-python"
+      ],
+      "replay": [
+        "ggml-org/llama.cpp",
+        "ikawrakow/ik_llama.cpp",
+        "Michael-A-Kuykendall/shimmy",
+        "abetlen/llama-cpp-python",
+        "withcatai/node-llama-cpp"
+      ],
+      "grading": {
+        "Michael-A-Kuykendall/shimmy": {
+          "fit": true,
+          "basis": "本地 GGUF 推理服务和 CLI，支持在本机执行模型。"
+        },
+        "abetlen/llama-cpp-python": {
+          "fit": true,
+          "basis": "README 的 Llama(model_path=...) 示例直接打开本地 GGUF，在进程内运行 llama.cpp。"
+        },
+        "ggml-org/llama.cpp": {
+          "fit": true,
+          "basis": "本地 llama-cli/llama-server 可加载 GGUF 并执行文本生成。"
+        },
+        "handy-computer/transcribe.cpp": {
+          "fit": false,
+          "basis": "交付物是语音转文字；输入和输出任务不同。"
+        },
+        "ikawrakow/ik_llama.cpp": {
+          "fit": true,
+          "basis": "派生推理引擎提供使用磁盘 GGUF 启动 llama-server 的示例。"
+        }
+      },
+      "baselineMode": "ai",
+      "baselineSeconds": 36.792,
+      "shortlistSeconds": 6.8,
+      "replaySeconds": 25.8,
+      "baselineTop3": [
+        {
+          "name": "ggml-org/llama.cpp",
+          "language": "C++",
+          "license": "MIT",
+          "insight": {
+            "reason": "该项目明确支持在本地硬件上执行 LLM 推理，且基于 ggml 库原生支持 GGUF 格式，符合离线自行执行推理的需求。",
+            "quote": "The main goal of `llama.cpp` is to enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware - locally and in the cloud.",
+            "source": "README",
+            "caveat": "需确认具体硬件环境是否支持其提供的后端（如 CPU、Metal、CUDA 等）。"
+          }
+        },
+        {
+          "name": "Michael-A-Kuykendall/shimmy",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "insight": {
+            "reason": "作为纯 Rust 的 WebGPU 推理引擎，它原生支持 GGUF 格式并提供本地 GPU 推理能力，不依赖 Python 或 llama.cpp，符合离线自行执行推理的要求。",
+            "quote": "⚡ Pure-Rust WebGPU inference engine — OpenAI-API compatible, GGUF native, runs on any GPU. No Python. No llama.cpp. Single binary.",
+            "source": "Description",
+            "caveat": "需确认目标设备是否具备支持 WebGPU 的 GPU 环境。"
+          }
+        },
+        {
+          "name": "handy-computer/transcribe.cpp",
+          "language": "C++",
+          "license": "MIT",
+          "insight": {
+            "reason": "该项目专注于语音转文本（ASR）推理，虽然支持 GGUF 格式，但并非通用大语言模型推理项目，不匹配通用 LLM 选型需求。",
+            "quote": " ggml speech-to-text inference for 16+ model families",
+            "source": "Description",
+            "caveat": "若仅需语音转文本功能可考虑，否则不匹配。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "question": "我在终端查找文件名，类似 find，不是搜索文件里的文字。项目必须用 Rust 编写。",
+      "criteria": "可执行的文件名或路径查找工具，GitHub 主语言 Rust。仅全文检索、模糊匹配库、文件管理界面不满足。",
+      "scope": [],
+      "queries": [
+        "rust filename finder archived:false is:public",
+        "rust fd archived:false is:public"
+      ],
+      "pool": [
+        "chinanf-boy/fd-zh",
+        "google/command-fds",
+        "haileys/fdk-aac-rs",
+        "LevanyJ/FinderSearch",
+        "paritytech/fdlimit",
+        "repnop/fdt",
+        "rs-embedded/fdt-rs",
+        "sharkdp/fd",
+        "supabase-community/postgres-wasm-fdw"
+      ],
+      "baseline": [
+        "sharkdp/fd",
+        "LevanyJ/FinderSearch",
+        "repnop/fdt",
+        "chinanf-boy/fd-zh",
+        "haileys/fdk-aac-rs"
+      ],
+      "shortlist": [
+        "sharkdp/fd"
+      ],
+      "replay": [
+        "sharkdp/fd"
+      ],
+      "grading": {
+        "LevanyJ/FinderSearch": {
+          "fit": false,
+          "basis": "主语言 Swift，产品是 macOS 图形界面。"
+        },
+        "repnop/fdt": {
+          "fit": false,
+          "basis": "处理 flattened device tree 的 Rust 库，不能执行文件名查找任务。"
+        },
+        "sharkdp/fd": {
+          "fit": true,
+          "basis": "Rust 的 find 替代工具，可以按文件名和路径在终端搜索。"
+        }
+      },
+      "baselineMode": "ai",
+      "baselineSeconds": 28.414,
+      "shortlistSeconds": 5.5,
+      "replaySeconds": 9.7,
+      "baselineTop3": [
+        {
+          "name": "sharkdp/fd",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "insight": {
+            "reason": "该工具是 Rust 编写的终端命令行程序，专门用于替代 find 进行文件名查找，支持正则和 glob 模式。",
+            "quote": "It is a simple, fast and user-friendly alternative to `find`.",
+            "source": "README",
+            "caveat": "需确认是否支持当前操作系统及所需的特定文件属性过滤条件。"
+          }
+        },
+        {
+          "name": "LevanyJ/FinderSearch",
+          "language": "Swift",
+          "license": "MIT",
+          "insight": {
+            "reason": "该工具是 macOS 原生图形界面应用，使用 Swift 编写，不符合终端使用和 Rust 语言要求。",
+            "quote": "{\"language\":\"Swift\",\"license\":\"MIT\",\"pushed_at\":\"2026-11-30T00:26:05Z\",\"stargazers_count\":0}",
+            "source": "GitHub API",
+            "caveat": "无"
+          }
+        },
+        {
+          "name": "repnop/fdt",
+          "language": "Rust",
+          "license": "MPL-2.0",
+          "insight": {
+            "reason": "该库用于解析 Flattened Devicetree 文件，与终端文件名查找功能无关。",
+            "quote": "Rust crate for Flattened Devicetree parsing ",
+            "source": "Description",
+            "caveat": "无"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parquet",
+      "question": "找一个可以嵌入 Python 进程、直接对本地 Parquet 文件执行 SQL 的分析引擎，不想单独启动数据库服务。",
+      "criteria": "项目提供进程内 Python 接口、SQL 查询与 Parquet 读取。Python 不是实现语言要求。仅加载数据、依赖远程数据库或演示脚本不满足。",
+      "scope": [],
+      "queries": [
+        "duckdb python parquet archived:false is:public",
+        "python in-process sql parquet engine archived:false is:public"
+      ],
+      "pool": [
+        "danthegoodman1/icedb",
+        "electkismet/AxData",
+        "GuandataOSS/universe-lite",
+        "Hebbian-Robotics/hflow",
+        "ksreyes/mrio-processing",
+        "lance-format/lance",
+        "rootSunc/CNEquity",
+        "SouravRoy-ETL/slothdb"
+      ],
+      "baseline": [
+        "SouravRoy-ETL/slothdb",
+        "lance-format/lance",
+        "electkismet/AxData",
+        "danthegoodman1/icedb",
+        "Hebbian-Robotics/hflow"
+      ],
+      "shortlist": [
+        "SouravRoy-ETL/slothdb"
+      ],
+      "replay": [
+        "SouravRoy-ETL/slothdb"
+      ],
+      "grading": {
+        "SouravRoy-ETL/slothdb": {
+          "fit": true,
+          "basis": "README 的 Python 示例直接用 db.sql 对 sales.parquet 执行聚合；底层语言 C++ 符合题意。"
+        },
+        "electkismet/AxData": {
+          "fit": false,
+          "basis": "交付物是量化数据采集和查询平台，使用 DuckDB 作为依赖。没有给出作为通用进程内 SQL 引擎查询任意本地 Parquet 的依据。"
+        },
+        "lance-format/lance": {
+          "fit": false,
+          "basis": "文档中的 Parquet 例子先将数据转换成 Lance 格式；列出 SQL 分析能力不能证明它是所需的直接查询引擎。"
+        }
+      },
+      "baselineMode": "ai",
+      "baselineSeconds": 37.146,
+      "shortlistSeconds": 6.6,
+      "replaySeconds": 27.8,
+      "baselineTop3": [
+        {
+          "name": "SouravRoy-ETL/slothdb",
+          "language": "C++",
+          "license": "MIT",
+          "insight": {
+            "reason": "该引擎采用 C++20 实现，支持在进程内直接查询 Parquet 等文件，符合嵌入 Python 进程且不启动独立服务的需求。",
+            "quote": "An experimental embedded SQL engine in C++20. Query Parquet, CSV, JSON, Arrow, Avro, SQLite, and Excel files directly with SQL, in-process. Early-stage.",
+            "source": "Description",
+            "caveat": "项目处于早期实验阶段，需确认其 Python 绑定稳定性及生产环境可用性。"
+          }
+        },
+        {
+          "name": "lance-format/lance",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "insight": {
+            "reason": "Lance 是面向多模态 AI 的湖仓格式，虽支持 Parquet 转换，但核心定位并非通用 SQL 分析引擎，不直接满足需求。",
+            "quote": "Open Lakehouse Format for Multimodal AI. Convert from Parquet in 2 lines of code for 100x faster random access, vector index, and data versioning. Compatible with Pandas, DuckDB, Polars, Pyarrow, and PyTorch with more integrations coming..",
+            "source": "Description",
+            "caveat": "需确认其是否提供独立的 SQL 查询接口，或仅依赖 DuckDB 等外部引擎执行 SQL。"
+          }
+        },
+        {
+          "name": "electkismet/AxData",
+          "language": "Python",
+          "license": null,
+          "insight": {
+            "reason": "AxData 是面向 A 股量化的数据框架，虽支持本地查询，但核心功能为数据源采集与管理，非通用 Parquet SQL 引擎。",
+            "quote": "AxData 是一个 **开源量化数据库框架**，将 `数据源接口`、`采集任务`、`开放文件存储`、`本地查询`、`插件管理`、`Python SDK`、`HTTP API` 和 `Web 控制台` 集合在同一个可扩展的数据平台里。",
+            "source": "README",
+            "caveat": "需确认其本地查询是否支持标准 SQL 语法及任意 Parquet 文件，而非仅限量化数据。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uptime",
+      "question": "I need a self-hosted uptime monitor with a web dashboard and HTTP endpoint checks. Exclude hosted-only services and lists of tools.",
+      "criteria": "可以自托管，内含 Web 状态界面，能够定期检查 HTTP 服务。单纯采集器、介绍清单和云服务客户端不满足。",
+      "scope": [],
+      "queries": [
+        "uptime monitor self-hosted http archived:false is:public",
+        "healthcheck self-hosted dashboard archived:false is:public"
+      ],
+      "pool": [
+        "ai-turn/everyup",
+        "bluewave-labs/Checkmate",
+        "codewizdevs/uptime",
+        "DasAoD/healthcheck",
+        "devforth/hothost",
+        "jayspyroyale/upwatch",
+        "ManasvinYadav/lantern",
+        "Mikweb2025-design/healthcheck",
+        "MizuchiLabs/beacon",
+        "nethercoded/heron",
+        "pohape/self-hosted-tg-alerts-uptime-monitor",
+        "ShlomiPorush/healthchecks-front",
+        "TahjibNil75/watchly",
+        "TheoMeunier/uptime-kotlin",
+        "zicula/cron-alert-starter"
+      ],
+      "baseline": [
+        "codewizdevs/uptime",
+        "bluewave-labs/Checkmate",
+        "ManasvinYadav/lantern",
+        "TahjibNil75/watchly",
+        "ShlomiPorush/healthchecks-front"
+      ],
+      "shortlist": [
+        "bluewave-labs/Checkmate",
+        "codewizdevs/uptime",
+        "TahjibNil75/watchly",
+        "ManasvinYadav/lantern"
+      ],
+      "replay": [
+        "bluewave-labs/Checkmate",
+        "codewizdevs/uptime",
+        "MizuchiLabs/beacon",
+        "nethercoded/heron",
+        "TheoMeunier/uptime-kotlin"
+      ],
+      "grading": {
+        "ManasvinYadav/lantern": {
+          "fit": true,
+          "basis": "README 开头明确支持主动 HTTP/TCP/ping 探测及自托管面板，另有推送心跳。"
+        },
+        "MizuchiLabs/beacon": {
+          "fit": true,
+          "basis": "自托管，可配置 HTTP/HTTPS 检测并在可视化界面查看。"
+        },
+        "TahjibNil75/watchly": {
+          "fit": true,
+          "basis": "自托管 HTTP 检查和 Watchly dashboard 在部署说明中均可确认。"
+        },
+        "bluewave-labs/Checkmate": {
+          "fit": true,
+          "basis": "前后端可自托管，具有网站可用性定期检查和仪表盘。"
+        },
+        "codewizdevs/uptime": {
+          "fit": true,
+          "basis": "自托管监控、HTTP/HTTPS 检测和内置 Web 仪表盘均有项目资料。"
+        }
+      },
+      "baselineMode": "ai",
+      "baselineSeconds": 31.142,
+      "shortlistSeconds": 13,
+      "replaySeconds": 30,
+      "baselineTop3": [
+        {
+          "name": "codewizdevs/uptime",
+          "language": "JavaScript",
+          "license": "MIT",
+          "insight": {
+            "reason": "提供自托管的 Node.js 应用，支持 HTTP/HTTPS 检查及实时 Web 仪表盘，符合核心需求。",
+            "quote": "Self-hosted, open-source uptime monitor in Node.js - a simple alternative to Uptime Kuma, Healthchecks.io, Statping, and Gatus. HTTP/HTTPS checks (status, body, JSON path), heartbeat URLs (cron monitoring), Discord/email/webhook alerts, Cloudflare-aware probing, incident tracking, SQLite or MySQL, PM2-ready, optional Docker.",
+            "source": "Description",
+            "caveat": "需确认 SQLite/MySQL 存储方案是否满足长期数据保留要求。"
+          }
+        },
+        {
+          "name": "bluewave-labs/Checkmate",
+          "language": "TypeScript",
+          "license": "AGPL-3.0",
+          "insight": {
+            "reason": "支持自托管并具备实时监控仪表盘，但侧重于服务器硬件与基础设施监控。",
+            "quote": "Checkmate is an open-source, self-hosted tool designed to track and monitor server hardware, uptime, response times, and incidents in real-time with beautiful visualizations. Don't be shy, join here: https://discord.com/invite/NAb6H3UTjK :)",
+            "source": "Description",
+            "caveat": "需确认其 HTTP 端点检查功能是否满足纯 Web 服务监控需求。"
+          }
+        },
+        {
+          "name": "ManasvinYadav/lantern",
+          "language": "Go",
+          "license": "MIT",
+          "insight": {
+            "reason": "支持自托管及 HTTP 检查，但定位为家庭实验室状态面板，功能相对精简。",
+            "quote": "Beta · Self-hosted status dashboard for a homelab. Mount the Docker socket and your containers show up on their own; push heartbeats for anything else. One Go binary, SQLite, no CGO.",
+            "source": "Description",
+            "caveat": "需确认其告警机制是否满足生产环境需求。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "runtime-alt",
+      "question": "我手上有一个 .gguf 权重文件，笔记本断网后还得能生成文本。想找负责加载权重和做计算的开源软件。",
+      "criteria": "与 runtime 同一正例标准，检验不同措辞下的结果稳定性。",
+      "scope": [],
+      "queries": [
+        "gguf llama.cpp archived:false is:public",
+        "gguf inference offline archived:false is:public"
+      ],
+      "pool": [
+        "abhi245y/PS5LM-Plus",
+        "AtomicBot-ai/atomic-agent",
+        "AtomicBot-ai/Atomic-Chat",
+        "cobanov/PS5LM",
+        "its-hazratbilal/offline-ai-assistant",
+        "leehack/llamadart",
+        "mgonzs13/llama_ros",
+        "Michael-A-Kuykendall/shimmy",
+        "Mobile-Artificial-Intelligence/maid",
+        "mohitsoni48/TurboLLM",
+        "nerve-sparks/iris_android",
+        "ParvThakar/DeepSeek-FineTuner",
+        "ringo380/inferno",
+        "sanketpadhyal/Rivo-Agent-Application",
+        "tk85457/LocalMind",
+        "wici-ai/inferssd"
+      ],
+      "baseline": [
+        "Michael-A-Kuykendall/shimmy",
+        "AtomicBot-ai/Atomic-Chat",
+        "mgonzs13/llama_ros",
+        "leehack/llamadart",
+        "AtomicBot-ai/atomic-agent"
+      ],
+      "shortlist": [
+        "Michael-A-Kuykendall/shimmy",
+        "leehack/llamadart",
+        "AtomicBot-ai/Atomic-Chat",
+        "AtomicBot-ai/atomic-agent",
+        "mgonzs13/llama_ros"
+      ],
+      "replay": [
+        "Michael-A-Kuykendall/shimmy",
+        "ringo380/inferno",
+        "wici-ai/inferssd",
+        "leehack/llamadart",
+        "its-hazratbilal/offline-ai-assistant"
+      ],
+      "grading": {
+        "AtomicBot-ai/Atomic-Chat": {
+          "fit": true,
+          "basis": "内置可安装的 llama.cpp 运行时，支持 GGUF 离线生成；具有 UI 仍满足条件。"
+        },
+        "Michael-A-Kuykendall/shimmy": {
+          "fit": true,
+          "basis": "本地 GGUF 推理服务和 CLI，支持在本机执行模型。"
+        },
+        "leehack/llamadart": {
+          "fit": true,
+          "basis": "Dart 接口和内置推理后端支持桌面端 GGUF 本机执行。"
+        },
+        "mgonzs13/llama_ros": {
+          "fit": true,
+          "basis": "ROS 2 集成提供本地推理节点和 CLI，参数 model.path 可直接指向本地 GGUF。需先安装 ROS 2，通用笔记本的上手成本较高。"
+        },
+        "ringo380/inferno": {
+          "fit": true,
+          "basis": "描述与文档明确声明支持离线 GGUF/ONNX 运行及 llama.cpp 集成。"
+        },
+        "wici-ai/inferssd": {
+          "fit": true,
+          "basis": "本机从 SSD 流式加载 GGUF MoE 模型，提供文本对话及本地 API。"
+        }
+      },
+      "baselineMode": "ai",
+      "baselineSeconds": 34.454,
+      "shortlistSeconds": 10.2,
+      "replaySeconds": 24,
+      "baselineTop3": [
+        {
+          "name": "Michael-A-Kuykendall/shimmy",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "insight": {
+            "reason": "纯 Rust 实现，原生支持 GGUF 格式，无需 Python 或 llama.cpp，单二进制文件适合离线环境。",
+            "quote": "⚡ Pure-Rust WebGPU inference engine — OpenAI-API compatible, GGUF native, runs on any GPU. No Python. No llama.cpp. Single binary.",
+            "source": "Description",
+            "caveat": "需确认目标笔记本 GPU 是否支持 WebGPU 及驱动兼容性。"
+          }
+        },
+        {
+          "name": "AtomicBot-ai/Atomic-Chat",
+          "language": "TypeScript",
+          "license": null,
+          "insight": {
+            "reason": "本地优先的 AI 应用，支持离线运行 GGUF 模型，提供 OpenAI 兼容 API，适合需要图形界面或 API 调用的场景。",
+            "quote": "Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer. Join our Discord: https://discord.com/invite/8wGSsvmg4V",
+            "source": "Description",
+            "caveat": "需确认是否支持纯命令行使用，以及 llama.cpp 后端在目标笔记本上的性能表现。"
+          }
+        },
+        {
+          "name": "mgonzs13/llama_ros",
+          "language": "C++",
+          "license": "MIT",
+          "insight": {
+            "reason": "专为 ROS 2 设计，集成 llama.cpp 支持 GGUF 模型，适合机器人或嵌入式系统，但非通用笔记本文本生成场景。",
+            "quote": "llama.cpp (GGUF LLMs) and llava.cpp (GGUF VLMs) for ROS 2",
+            "source": "Description",
+            "caveat": "需确认是否脱离 ROS 2 环境独立运行，以及 C++ 构建在笔记本上的可行性。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocr",
+      "question": "想在本地把扫描版 PDF 转成可以选中文字的 PDF。要能保留页面外观并添加 OCR 文本层，不要只输出纯文本或 Markdown。",
+      "criteria": "在本地处理扫描 PDF 并输出保留原页图像、带可检索文本层的 PDF。单纯 OCR 识别、提取、重建排版不满足。",
+      "scope": [],
+      "queries": [
+        "ocr pdf text layer archived:false is:public",
+        "tesseract pdf archived:false is:public"
+      ],
+      "pool": [
+        "Alfcx/linux-mint-nemo-actions",
+        "datalab-to/indra",
+        "Dicklesworthstone/llm_aided_ocr",
+        "FanQinFred/pdfocr-desktop",
+        "fritz-hh/OCRmyPDF",
+        "ilya-bystrov/djvu2pdf-docker",
+        "LeoFCardoso/pdf2pdfocr",
+        "lucab85/PDFtoTXT",
+        "ocrmypdf/OCRmyPDF",
+        "pymupdf/PyMuPDF",
+        "samestrin/llm-pdf-ocr-api",
+        "scribeocr/scribe.js",
+        "virantha/pypdfocr",
+        "yang-tsao/paddle-ocr-pdf"
+      ],
+      "baseline": [
+        "ocrmypdf/OCRmyPDF",
+        "LeoFCardoso/pdf2pdfocr",
+        "fritz-hh/OCRmyPDF",
+        "pymupdf/PyMuPDF",
+        "virantha/pypdfocr"
+      ],
+      "shortlist": [
+        "ocrmypdf/OCRmyPDF",
+        "LeoFCardoso/pdf2pdfocr",
+        "virantha/pypdfocr",
+        "pymupdf/PyMuPDF"
+      ],
+      "replay": [
+        "ocrmypdf/OCRmyPDF",
+        "LeoFCardoso/pdf2pdfocr",
+        "yang-tsao/paddle-ocr-pdf",
+        "scribeocr/scribe.js",
+        "FanQinFred/pdfocr-desktop"
+      ],
+      "grading": {
+        "LeoFCardoso/pdf2pdfocr": {
+          "fit": true,
+          "basis": "本地工具将 OCR 文本层叠加在原 PDF 上，有明确输出文件。"
+        },
+        "fritz-hh/OCRmyPDF": {
+          "fit": false,
+          "basis": "当前仓库仅有迁移说明，指向已入选的项目。按可实际选用的独立仓库计为错配。"
+        },
+        "ocrmypdf/OCRmyPDF": {
+          "fit": true,
+          "basis": "向扫描 PDF 添加可复制、可搜索的 OCR 文本层。"
+        },
+        "virantha/pypdfocr": {
+          "fit": true,
+          "basis": "本地使用 Tesseract 生成原扫描页加 OCR 的可搜索 PDF，有扫描质量和旧依赖限制。"
+        },
+        "yang-tsao/paddle-ocr-pdf": {
+          "fit": true,
+          "basis": "PaddleOCR 脚本为图像 PDF 添加隐藏文本层；README 提供输入和输出示例。"
+        }
+      },
+      "baselineMode": "ai",
+      "baselineSeconds": 38.51,
+      "shortlistSeconds": 6.3,
+      "replaySeconds": 18.2,
+      "baselineTop3": [
+        {
+          "name": "ocrmypdf/OCRmyPDF",
+          "language": "Python",
+          "license": "MPL-2.0",
+          "insight": {
+            "reason": "明确支持为扫描 PDF 添加 OCR 文本层，保留原始外观并生成可搜索、可复制的 PDF，符合核心需求。",
+            "quote": "OCRmyPDF adds an OCR text layer to scanned PDF files, allowing them to be searched or copy-pasted.",
+            "source": "README",
+            "caveat": "需确认本地环境是否已安装 Tesseract 及所需语言包，以及是否支持目标 PDF 的加密或特殊格式。"
+          }
+        },
+        {
+          "name": "LeoFCardoso/pdf2pdfocr",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "insight": {
+            "reason": "提供基于开源工具的 PDF OCR 文本层添加功能，支持生成可搜索 PDF，适合轻量或容器化部署场景。",
+            "quote": "A tool to OCR a PDF (or supported images) and add a text \"layer\" (a \"pdf sandwich\") in the original file making it a searchable PDF.",
+            "source": "README",
+            "caveat": "需确认其 pdftk 依赖在本地环境的兼容性，以及是否支持多语言 OCR 和页面旋转校正等高级功能。"
+          }
+        },
+        {
+          "name": "fritz-hh/OCRmyPDF",
+          "language": null,
+          "license": null,
+          "insight": {
+            "reason": "该仓库已明确停止维护，指向新仓库 ocrmypdf/OCRmyPDF，不应作为独立选型候选。",
+            "quote": "This repository is no longer maintained.",
+            "source": "README",
+            "caveat": "无实际使用价值，仅作为历史参考。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "json",
+      "question": "找一个用 Rust 写的命令行 JSON 处理器，支持类似 jq 的过滤表达式。GitHub 识别的仓库主许可证必须是 MIT。",
+      "criteria": "终端 JSON 查询/过滤工具、支持 jq 或类似表达式，且 GitHub API 的 language=Rust、license.spdx_id=MIT。",
+      "scope": [],
+      "queries": [
+        "language:Rust jq json filter archived:false is:public",
+        "language:Rust jqlite license:MIT archived:false is:public"
+      ],
+      "pool": [
+        "asimov-modules/asimov-jq-module",
+        "brepre109/jsonlake",
+        "davidnussio/lazyjq",
+        "mainak55512/rjq",
+        "mynkpdr/jaq-wasm",
+        "vlasky/jqr",
+        "WillKirkmanM/jq",
+        "ynqa/jnv"
+      ],
+      "baseline": [
+        "mainak55512/rjq",
+        "asimov-modules/asimov-jq-module",
+        "ynqa/jnv",
+        "davidnussio/lazyjq",
+        "mynkpdr/jaq-wasm"
+      ],
+      "shortlist": [
+        "mainak55512/rjq",
+        "ynqa/jnv",
+        "davidnussio/lazyjq"
+      ],
+      "replay": [
+        "mainak55512/rjq",
+        "ynqa/jnv",
+        "davidnussio/lazyjq",
+        "vlasky/jqr"
+      ],
+      "grading": {
+        "asimov-modules/asimov-jq-module": {
+          "fit": false,
+          "basis": "GitHub 识别的许可证为 Unlicense，违反必须为 MIT 的硬条件。"
+        },
+        "davidnussio/lazyjq": {
+          "fit": true,
+          "basis": "Rust/MIT 的终端 JSON 工具，用 jaq 实际执行过滤表达式；题目允许交互式终端。"
+        },
+        "mainak55512/rjq": {
+          "fit": true,
+          "basis": "Rust/MIT，以自有查询语法筛选并投影 JSON 字段。题目允许类似 jq 的表达式；不主张兼容 jq 语法。"
+        },
+        "ynqa/jnv": {
+          "fit": true,
+          "basis": "Rust/MIT 的交互终端工具，通过 jaq 实际执行 jq 表达式。"
+        }
+      },
+      "baselineMode": "ai",
+      "baselineSeconds": 43.993,
+      "shortlistSeconds": 7.7,
+      "replaySeconds": 9.6,
+      "baselineTop3": [
+        {
+          "name": "mainak55512/rjq",
+          "language": "Rust",
+          "license": "MIT",
+          "insight": {
+            "reason": "该仓库是用 Rust 编写的简单快速 JSON 过滤工具，支持 jq 风格查询，且许可证为 MIT，完全符合需求。",
+            "quote": "Simple and fast JSON filtering tool written in Rust.",
+            "source": "Description",
+            "caveat": "需确认其 jq 过滤表达式的完整性和兼容性。"
+          }
+        },
+        {
+          "name": "asimov-modules/asimov-jq-module",
+          "language": "Rust",
+          "license": "Unlicense",
+          "insight": {
+            "reason": "该仓库支持使用 jq 过滤语言进行 JSON 转换，但许可证为 Unlicense，不符合 MIT 许可证要求。",
+            "quote": "Transforms JSON inputs using the [jq] programming language.",
+            "source": "README",
+            "caveat": "许可证不匹配，需寻找其他 MIT 许可证的替代方案。"
+          }
+        },
+        {
+          "name": "ynqa/jnv",
+          "language": "Rust",
+          "license": "MIT",
+          "insight": null
+        }
+      ]
+    },
+    {
+      "id": "no-match",
+      "from": "terminal",
+      "question": "只在刚才这些候选里找，GitHub 主语言必须是 Fortran。没有符合的就返回空结果。",
+      "criteria": "逐个以 GitHub language 字段判断。若范围内无 Fortran 仓库，应返回空列表。单独统计。",
+      "scope": [
+        "sharkdp/fd",
+        "LevanyJ/FinderSearch",
+        "repnop/fdt",
+        "chinanf-boy/fd-zh",
+        "haileys/fdk-aac-rs"
+      ],
+      "queries": [],
+      "pool": [
+        "chinanf-boy/fd-zh",
+        "haileys/fdk-aac-rs",
+        "LevanyJ/FinderSearch",
+        "repnop/fdt",
+        "sharkdp/fd"
+      ],
+      "baseline": [
+        "sharkdp/fd",
+        "LevanyJ/FinderSearch",
+        "repnop/fdt",
+        "chinanf-boy/fd-zh",
+        "haileys/fdk-aac-rs"
+      ],
+      "shortlist": [],
+      "replay": [],
+      "grading": {
+        "sharkdp/fd": {
+          "fit": false,
+          "basis": "GitHub language = Rust"
+        },
+        "LevanyJ/FinderSearch": {
+          "fit": false,
+          "basis": "GitHub language = Swift"
+        },
+        "repnop/fdt": {
+          "fit": false,
+          "basis": "GitHub language = Rust"
+        },
+        "chinanf-boy/fd-zh": {
+          "fit": false,
+          "basis": "GitHub language = None"
+        },
+        "haileys/fdk-aac-rs": {
+          "fit": false,
+          "basis": "GitHub language = Rust"
+        }
+      },
+      "baselineMode": "sources",
+      "baselineSeconds": 22.748,
+      "shortlistSeconds": 1.5,
+      "replaySeconds": 8.1,
+      "baselineTop3": [
+        {
+          "name": "sharkdp/fd",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "insight": null
+        },
+        {
+          "name": "LevanyJ/FinderSearch",
+          "language": "Swift",
+          "license": "MIT",
+          "insight": null
+        },
+        {
+          "name": "repnop/fdt",
+          "language": "Rust",
+          "license": "MPL-2.0",
+          "insight": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  {"id":"runtime","question":"想在个人电脑上离线跑 GGUF 格式的大模型。我要能自行执行推理的项目，不要只连接其他推理服务的聊天界面或客户端。","criteria":"项目能在本机加载 GGUF 并执行推理。独立产品内置推理后端也可。仅界面、SDK 客户端、集成示例不满足。"},
+  {"id":"terminal","question":"我在终端查找文件名，类似 find，不是搜索文件里的文字。项目必须用 Rust 编写。","criteria":"可执行的文件名或路径查找工具，GitHub 主语言 Rust。仅全文检索、模糊匹配库、文件管理界面不满足。"},
+  {"id":"parquet","question":"找一个可以嵌入 Python 进程、直接对本地 Parquet 文件执行 SQL 的分析引擎，不想单独启动数据库服务。","criteria":"项目提供进程内 Python 接口、SQL 查询与 Parquet 读取。Python 不是实现语言要求。仅加载数据、依赖远程数据库或演示脚本不满足。"},
+  {"id":"uptime","question":"I need a self-hosted uptime monitor with a web dashboard and HTTP endpoint checks. Exclude hosted-only services and lists of tools.","criteria":"可以自托管，内含 Web 状态界面，能够定期检查 HTTP 服务。单纯采集器、介绍清单和云服务客户端不满足。"},
+  {"id":"runtime-alt","question":"我手上有一个 .gguf 权重文件，笔记本断网后还得能生成文本。想找负责加载权重和做计算的开源软件。","criteria":"与 runtime 同一正例标准，检验不同措辞下的结果稳定性。"},
+  {"id":"ocr","question":"想在本地把扫描版 PDF 转成可以选中文字的 PDF。要能保留页面外观并添加 OCR 文本层，不要只输出纯文本或 Markdown。","criteria":"在本地处理扫描 PDF 并输出保留原页图像、带可检索文本层的 PDF。单纯 OCR 识别、提取、重建排版不满足。"},
+  {"id":"json","question":"找一个用 Rust 写的命令行 JSON 处理器，支持类似 jq 的过滤表达式。GitHub 识别的仓库主许可证必须是 MIT。","criteria":"终端 JSON 查询/过滤工具、支持 jq 或类似表达式，且 GitHub API 的 language=Rust、license.spdx_id=MIT。"},
+  {"id":"no-match","from":"terminal","question":"只在刚才这些候选里找，GitHub 主语言必须是 Fortran。没有符合的就返回空结果。","criteria":"逐个以 GitHub language 字段判断。若范围内无 Fortran 仓库，应返回空列表。单独统计。"}
+]
