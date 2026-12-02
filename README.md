@@ -1,65 +1,84 @@
-# AskGitHub
+<p align="center">
+  <img src="public/mark.svg" width="116" alt="AskGitHub’s origami Octocat holding a question in a blue chat bubble" />
+</p>
 
-AskGitHub 是面向 GitHub 公共仓库的 Agentic 检索网页应用。用户可以从一个具体需求出发，检查推荐依据，横向对比候选项目，再带着前文继续追问。
+<h1 align="center">AskGitHub</h1>
 
-## 产品需求文档（PRD）
+<p align="center">
+  <strong>Find a repository that fits. See why it made the cut.</strong><br />
+  Agentic search for public GitHub repositories, in English and Chinese.
+</p>
 
-### 用户与问题
+<p align="center">
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#one-search-from-question-to-evidence">Walk through a search</a> ·
+  <a href="README.zh-CN.md" lang="zh-CN">简体中文</a>
+</p>
 
-主要用户是正在做技术选型的开发者。例如，一个团队想找可自托管的知识库，还关心许可和维护情况。用户通常知道自己的约束，却未必知道项目名、英文关键词，或该先读哪个 README。
+You probably know what you need a tool to do before you know its name. Give AskGitHub the job, the constraints, and what you want to compare. It searches GitHub, reads the candidates, and shows which requirements each repository meets and where the evidence runs out.
 
-原版在 abab.ai 中串联关键词提取、GitHub 搜索与摘要生成，按星数截取候选，没有持续追问入口。本版把一次搜索扩展为一份可以复查、比较和继续追问的检索记录。
+![AskGitHub Explore page with editable search suggestions and illustrated project guides](docs/images/explore-en.webp)
 
-### 核心流程与验收
+## One search, from question to evidence
 
-| 场景           | 产品行为                                                                         | 验收条件                                                                   |
-| -------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| 描述需求       | 输入中英文问题，或从推荐胶囊填入检索场景                                           | 点选后可修改完整问题，提交时才开始检索。空输入不能发起请求                                     |
-| 理解与检索     | 模型生成 GitHub 查询，并行检索、去重，按搜索名次融合排序                         | 用户看到实际查询和当前阶段。部分查询失败时保留成功结果                     |
-| 评估证据       | 读取候选仓库的描述、元数据和 README 摘录，模型给出匹配理由、证据编号和待验证条件 | 服务端从本轮资料解析引用，拒绝无效或跨仓库的编号。选型结论可跳转到对应依据 |
-| 比较与追问     | 选择 2–3 个候选比较语言、许可、活跃时间等，再针对原候选提问                      | 追问保留此前问题和候选范围，各轮结论可以回看                               |
-| 保存检索       | 收藏仓库，保存最近检索到当前浏览器                                               | 刷新后可恢复检索与收藏。中止或失败的轮次可以重试                           |
-| 处理不可用状态 | 模型不可用时以关键词搜索并展示来源。GitHub 限流、无结果、读取失败分别呈现        | 用户可区分模型解读、仓库资料和编辑精选快照，失败时保留原问题               |
+> I want to find local files by name in the terminal. The project must be written in Rust. Compare the installation options.
 
-### 界面与范围
+The **Explore a sample search** button opens a recorded run of this question. You can inspect it before connecting a model or making a GitHub request.
 
-右上角的「中文 / EN」可随时切换界面语言，选择保存在当前浏览器。新检索用提交时选定的语言生成条件、匹配理由和结论，内置快照提供双语版本。原始问题、GitHub 查询与仓库引文按原文保存。
+1. **Watch the search take shape.** Rust and filename matching became requirements. Installation became a comparison column. Two GitHub queries returned 16 distinct candidates, and AskGitHub inspected five.
+2. **Open the evidence.** Only `sharkdp/fd` met both requirements. Select its filename cell to see the README passage. Select the same cell for `BurntSushi/ripgrep` and you’ll see why a capable Rust search tool fell short here. Its README describes looking for matches *inside* files.
+3. **Try a different decision.** Relax the filename requirement in **What if?** to see which inspected repositories still qualify under the Rust requirement. The preview uses the evidence already on the page. You can also ask a new question about one repository and keep the original round for comparison.
 
-探索页采用折纸雨燕标志、纸艺项目插画和居中输入框。输入框上方的场景胶囊会填入可编辑的问题，下方保留真实检索示例。仓库链接和证据表沿用开发者熟悉的交互。按 `/` 可定位问题输入框。
+![The five candidates assessed against the Rust and filename requirements, with the selected README evidence visible](docs/images/evidence-en.webp)
 
-**今日推荐**按浏览器的本地日期，从六个已查阅项目文档的项目中每日轮换三个。同一天固定展示同一组。卡片可以切换「选型速览」和「如何上手」，选型笔记列出具体依据与文档核对日期，并支持限定在该仓库内继续提问。
+## Other ways to find a project
 
-**检索过程**在请求进行时默认展开。检索目标下列出最多四项必需条件与比较维度。每条检索路径显示实际 GitHub 查询及该页返回数，逐仓库更新 README 读取状态。报告保留去重候选数、精读数、成功取得 README 的数量和通过必需条件的项目数。用户可在运行中调整问题并重新提交。
+- **Start without a query.** Today’s picks features three of six curated projects each day. Read what one is useful for, check a trade-off against the linked documentation, or switch to a first command to try.
+- **Compare your finalists.** See two or three candidates side by side on language, license, and recent activity. Bookmark a repository or return to a previous search from history.
+- **Search in either language.** Switch between English and 中文 in the top right. New reports use the selected language. Source excerpts stay in their original wording.
 
-**选型证据矩阵**根据本轮问题生成列。项目是否入选取决于必需条件；比较维度可描述安装方式、部署、硬件或其他选型差异。点击单元格可读取解释、来源摘录或 GitHub 元数据，再围绕该仓库与条件发起独立的一轮追问。用户可以查看全部精读候选，包括未通过与待核实的项目。内容条件由模型解释，服务端校验引用归属；语言与许可的明确等值要求直接与 GitHub 字段比较。未取得模型判断时保留来源资料。
+## Run locally
 
-**条件试算**在有两项以上必需条件时出现。用户可临时放宽其中一项，立即看到当前精读候选中还有哪些项目满足其余要求。试算使用已取得的证据，只有点击重新检索并提交问题才会请求 GitHub。历史结果保存在原轮次，内置快照的追问另存为个人检索记录。
-
-首版聚焦公共仓库的发现和初筛。许可字段来自 GitHub 的仓库识别结果，最后推送时间只说明仓库有过更新。性能、部署成本与实际兼容性需要进一步验证。账户、跨设备同步、私有仓库和运行候选项目超出首版范围。
-
-### 成效衡量
-
-优先观察用户能否从陌生问题出发，找到至少一个有可核查依据的候选，以及是否能通过追问缩小选项。后续可以用固定选型问题由开发者盲评候选相关性和引文支持度，并记录首次可用结果耗时。本版未采集用户行为。已用七条正向提问和一条负例评估候选相关性，记录了两组冻结候选池的重排对照。[语义搜索评测](evaluation/README.md)
-
-## 本地运行
-
-需要 Node.js 22.13 或更新版本。
+Use Node.js **22.13 or later**. Run the following in a terminal.
 
 ```sh
+git clone https://github.com/ababdotai/AskGitHub.git
+cd AskGitHub
 npm ci
-cp .env.example .env
 npm run dev
 ```
 
-打开终端打印的本地地址，默认使用 127.0.0.1:4317。生产模式使用 `npm run build` 和 `npm start`。运行 `npm test` 检查检索、证据校验和降级流程。
+Open [AskGitHub on localhost](http://127.0.0.1:4317). Choose **EN** in the top-right corner for the English interface. Press `/` to focus the question box or open the sample search to try the evidence matrix.
 
-| 环境变量        | 用途                                                                                                     |
-| --------------- | -------------------------------------------------------------------------------------------------------- |
-| OPENAI_API_KEY  | 开启模型查询规划与基于证据的解读。省略时尝试本机已启动的 Ollama                                          |
-| OPENAI_BASE_URL | 兼容 Chat Completions 的服务地址，默认 https://api.openai.com/v1，也接受 OPENAI_API_BASE                 |
-| OPENAI_MODEL    | 模型名称，默认 gpt-4o-mini                                                                               |
-| OLLAMA_MODEL    | 可选的本机 Ollama 模型名称。无云端密钥时，自动使用 127.0.0.1:11434 已安装的生成模型。设为 off 可关闭探测 |
-| GITHUB_TOKEN    | 可选的服务端 GitHub token，用于提高公共 API 配额                                                         |
-| PORT            | 本地 HTTP 端口，默认 4317                                                                                |
+### Connect a model
 
-前端使用 React 和 Vite，独立 Node.js 服务处理检索与模型调用，并以 NDJSON 推送实际进度。凭据只在服务端读取。若本机使用 Ollama，可先运行 `ollama serve`。没有可用模型时，应用仍可检索并显示来源。配置模型后，检索问题、上下文和公开仓库摘录会发给该模型服务。收藏和完成的检索保存在当前站点的 localStorage。首页推荐使用随项目分发的编辑笔记和仓库元数据快照，Agentic 检索在用户发起请求时读取仓库资料。
+Copy `.env.example` to `.env`, set the variables you need, and restart the server. An API key enables query planning and evidence-based assessment. Without a key, AskGitHub tries a running local Ollama instance. If neither is available, you can still search GitHub by keyword and read the sources.
+
+| Variable | Purpose |
+| --- | --- |
+| `OPENAI_API_KEY` | Server-side key for a Chat Completions-compatible provider |
+| `OPENAI_BASE_URL` | Provider URL. Defaults to `https://api.openai.com/v1`. Also accepts `OPENAI_API_BASE` |
+| `OPENAI_MODEL` | Hosted model name. Defaults to `gpt-4o-mini` |
+| `OLLAMA_MODEL` | Model served at `127.0.0.1:11434`. Leave blank to auto-select or use `off` to disable detection |
+| `GITHUB_TOKEN` | Optional server-side token for a higher GitHub API rate limit |
+| `PORT` | Local HTTP port. Defaults to `4317` |
+
+The React and Vite frontend receives progress from a Node.js server over NDJSON. Model credentials stay on the server. The configured model receives the question, relevant conversation context, and public repository excerpts. Bookmarks and completed searches are stored in the current browser.
+
+For a production build, run `npm run build` followed by `npm start`. Run `npm test` for the retrieval, citation, and fallback tests.
+
+## Product requirements (PRD)
+
+**Who it serves.** Developers choosing a public repository for a concrete task, especially when they know their constraints but lack a project name or the right search terms.
+
+| User need | Acceptance criterion |
+| --- | --- |
+| Describe the task in my own words | A suggested question stays editable until submitted. An empty question cannot start a search. |
+| Understand what the agent checked | Each run shows up to four criteria, the actual queries, candidate counts, and README retrieval status. Results from successful queries survive a partial failure. |
+| Tell a match from a plausible lead | A recommendation must meet every required condition. The server checks explicit primary-language and license requirements against GitHub metadata and validates that cited passages belong to the candidate. Missing evidence stays visible as unknown. |
+| Reconsider a trade-off | A relaxed condition previews the existing candidates without a new request. A scoped follow-up keeps the earlier round available. |
+| Pick up where I left off | Completed searches and bookmarks survive a refresh. An interrupted search can be retried. |
+
+**Scope.** AskGitHub helps with discovery and initial selection. It reads public documentation and GitHub metadata. Runtime performance, deployment cost, and compatibility with your environment still need hands-on verification.
+
+**How we evaluate relevance.** The evaluation includes bilingual queries, easily confused tasks, and a follow-up with no valid match. It records first-result relevance and how many of the first three positions contain usable projects. The published figures describe the measured baseline and two reranking experiments. [Evaluation method and results](evaluation/README.md) · [Recorded sample data](src/sample-study.json)

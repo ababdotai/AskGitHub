@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-labelledby="icon">
+  <title id="icon">AskGitHub</title>
+  <path fill="#344dd1" d="m3 12 2-10 10 5h10l9-5 3 11v15l-6 5H17L7 39l1-8-5-4z"/>
+  <path fill="#212b76" d="m5 2 10 5-12 5zm29 0 3 11-12-6z"/>
+  <path d="M13.5 16.4c1-4 4.5-5.5 7.7-5.3 3.5.2 5.6 2 5.4 4.9-.3 4.9-7 4.1-7 9" stroke="#fff7e7" stroke-width="3.5" fill="none"/>
+  <circle cx="19.5" cy="29" r="2.2" fill="#ffbb43"/>
+</svg>

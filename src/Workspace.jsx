@@ -53,7 +53,7 @@ export function Workspace({
               navigate('explore')
             }}
           >
-            <img src="/brand/swift.png" alt="" width="40" height="40" />
+            <img src="/mark.svg" alt="" width="40" height="40" />
             <span>AskGitHub</span>
           </a>
           <span className="header-divider" aria-hidden="true">
